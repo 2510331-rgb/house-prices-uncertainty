@@ -1,6 +1,7 @@
 """House Prices with Uncertainty - Streamlit dashboard.
 Run locally:  pip install -r requirements.txt  then  streamlit run app.py
 """
+import os
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -9,12 +10,18 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 
 st.set_page_config(page_title="House Prices with Uncertainty", page_icon="🏠", layout="wide")
+
+def P(path):
+    """Use the file in its folder if it is there, otherwise the same file at the top of the repo."""
+    return path if os.path.exists(path) else os.path.basename(path)
+
+
 FEATURES = ["OverallQual", "GrLivArea", "GarageCars", "TotalBsmtSF", "FullBath"]
 
 
 @st.cache_data
 def load():
-    return pd.read_csv("data/train.csv")
+    return pd.read_csv(P("data/train.csv"))
 
 
 @st.cache_resource
@@ -72,7 +79,7 @@ with right:
 st.header("Data and model")
 t1, t2, t3, t4 = st.tabs(["Price distribution", "Scatter plots", "Coefficients", "Model checks"])
 with t1:
-    st.image("figures/01_price_histogram.png")
+    st.image(P("figures/01_price_histogram.png"))
     s = df["SalePrice"]
     st.write(f"Mean ${s.mean():,.0f}, median ${s.median():,.0f}, SD ${s.std():,.0f}, "
              f"skewness {s.skew():.2f}; log(price) skewness {np.log(s).skew():.2f}.")
@@ -85,8 +92,8 @@ with t3:
     st.dataframe(ct.drop("const").style.format("{:.4g}"))
     st.caption("For GrLivArea and TotalBsmtSF the effect is per square foot; multiply by 100 for 100 sq ft.")
 with t4:
-    st.image("figures/03_residuals.png")
-    st.image("figures/04_overfitting.png")
-    st.image("figures/06_interval_coverage.png")
+    st.image(P("figures/03_residuals.png"))
+    st.image(P("figures/04_overfitting.png"))
+    st.image(P("figures/06_interval_coverage.png"))
     st.write(f"AI vs you: an interval built from the Random Forest's training errors covers only "
              f"{rf_cov*100:.1f}% of the {n_test} test houses, not 95%.")
