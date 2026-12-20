@@ -8,7 +8,7 @@ We predict house sale prices with multiple linear regression and, more important
 **GitHub repository:** https://github.com/2510331-rgb/house-prices-uncertainty  
 **Live dashboard:** [paste Streamlit or dashboard link]  
 **Demo video:** [paste video link]  
-**Report:** [`report/House_Prices_Report.pdf`](report/House_Prices_Report.pdf) · **Slides:** [`slides/House_Prices_Slides.pptx`](slides/House_Prices_Slides.pptx) · **AI-use log:** [`docs/AI_Use_Log.md`](docs/AI_Use_Log.md)
+**Report:** [`House_Prices_Report.pdf`](House_Prices_Report.pdf) · **Slides:** [`House_Prices_Slides.pptx`](House_Prices_Slides.pptx) · **AI-use log:** [`AI_Use_Log.md`](AI_Use_Log.md)
 
 ## Key results
 
@@ -26,25 +26,25 @@ We predict house sale prices with multiple linear regression and, more important
 ## Screenshots
 
 Price distribution
-![Price histogram](figures/01_price_histogram.png)
+![Price histogram](01_price_histogram.png)
 
 Price against features
-![Scatter plots](figures/02_scatter_features.png)
+![Scatter plots](02_scatter_features.png)
 
 Residual check
-![Residuals](figures/03_residuals.png)
+![Residuals](03_residuals.png)
 
 Overfitting check
-![Train vs test](figures/04_overfitting.png)
+![Train vs test](04_overfitting.png)
 
 95% prediction intervals on unseen houses
-![Prediction intervals](figures/05_prediction_intervals.png)
+![Prediction intervals](05_prediction_intervals.png)
 
 AI vs you: does "95%" hold?
-![Coverage](figures/06_interval_coverage.png)
+![Coverage](06_interval_coverage.png)
 
 <!-- Add a screenshot of your running dashboard as figures/dashboard.png and uncomment:
-![Dashboard](figures/dashboard.png) -->
+![Dashboard](dashboard.png) -->
 
 ## Repository contents
 
@@ -71,7 +71,7 @@ streamlit run app.py                           # opens the dashboard in your bro
 
 ## Data
 
-`data/train.csv` is the public training file of Kaggle's *House Prices: Advanced Regression Techniques* competition, based on the Ames, Iowa housing data (De Cock, 2011, *Journal of Statistics Education*). Prices are in US dollars, sales from 2006 to 2010. The project brief mentions Pakistani listings; we used this open, well-documented dataset instead, so the dollar figures describe Ames, not Pakistan.
+`train.csv` is the public training file of Kaggle's *House Prices: Advanced Regression Techniques* competition, based on the Ames, Iowa housing data (De Cock, 2011, *Journal of Statistics Education*). Prices are in US dollars, sales from 2006 to 2010. The project brief mentions Pakistani listings; we used this open, well-documented dataset instead, so the dollar figures describe Ames, not Pakistan.
 
 ## Method in short
 
